@@ -7,8 +7,13 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <!-- Firebase Core & Firestore -->
   <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <!-- Firebase App Check (Добавлено для защиты) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-check-compat.js"></script>
+
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Inter', 'Space Grotesk', sans-serif; background-color: #05050f; color: #f0f0ff; line-height: 1.5; overflow-x: hidden; }
@@ -257,14 +262,14 @@
   };
 
   firebase.initializeApp(firebaseConfig);
-  const { initializeAppCheck, ReCaptchaEnterpriseProvider } = window.firebase.appCheck;
-const appCheck = initializeAppCheck(firebase.app(), {
-  provider: new ReCaptchaEnterpriseProvider('6LcjvCwuAAAAA_TI0dUm8oQCEqR_w1xU6Tcn-1Q'),
-  isTokenAutoRefreshEnabled: true
-});
-  
 
-  // ========== ПОКАЗ ОСНОВНОГО КОНТЕНТА (капча убрана) ==========
+  // ========== APP CHECK (ЗАЩИТА) ==========
+  const appCheck = firebase.appCheck().activate(
+    new firebase.appCheck.ReCaptchaEnterpriseProvider('6LcjvCwuAAAAA_TI0dUm8oQCEqR_w1xU6Tcn-1Q'),
+    true // Автоматически обновлять токены
+  );
+
+  // ========== ПОКАЗ ОСНОВНОГО КОНТЕНТА ==========
   const mainContent = document.getElementById('mainContent');
   mainContent.style.opacity = '1';
 
