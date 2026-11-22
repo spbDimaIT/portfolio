@@ -257,6 +257,12 @@
   };
 
   firebase.initializeApp(firebaseConfig);
+  const { initializeAppCheck, ReCaptchaEnterpriseProvider } = window.firebase.appCheck;
+const appCheck = initializeAppCheck(firebase.app(), {
+  provider: new ReCaptchaEnterpriseProvider('6LcjvCwuAAAAA_TI0dUm8oQCEqR_w1xU6Tcn-1Q'),
+  isTokenAutoRefreshEnabled: true
+});
+  
 
   // ========== ПОКАЗ ОСНОВНОГО КОНТЕНТА (капча убрана) ==========
   const mainContent = document.getElementById('mainContent');
